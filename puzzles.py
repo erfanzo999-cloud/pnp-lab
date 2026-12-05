@@ -39,3 +39,15 @@ def make_puzzle(num_vars, num_rules):
         rule = make_rule(num_vars)
         puzzle.append(rule)
     return puzzle
+
+def make_solvable_puzzle(num_vars, num_rules):
+    secret = {}
+    for i in range(1, num_vars + 1):
+        secret[i] = random.choice([True, False])
+
+    puzzle = []
+    while len(puzzle) < num_rules:
+        rule = make_rule(num_vars)
+        if is_solved([rule], secret):
+            puzzle.append(rule)
+    return puzzle 
