@@ -27,29 +27,29 @@ def brute_force(puzzle, num_vars):
             return values, tries
     return None, tries        
     
+if __name__ == "__main__":
 
+    print(is_solved(puzzle, good)) # should print True
+    print(is_solved(puzzle, bad)) # should print False
+    print(is_solved(puzzle, sneaky)) # should print
 
-print(is_solved(puzzle, good)) # should print True
-print(is_solved(puzzle, bad)) # should print False
-print(is_solved(puzzle, sneaky)) # should print
+    answer, tries = brute_force(puzzle, 3)
+    print("Answer:", answer)
+    print("Tries:", tries)
 
-answer, tries = brute_force(puzzle, 3)
-print("Answer:", answer)
-print("Tries:", tries)
+    big = make_puzzle(5, 4)
+    print(big)
+    answer, tries = brute_force(big, 5)
+    print("Answer:", answer)
+    print("Tries:", tries)
 
-big = make_puzzle(5, 4)
-print(big)
-answer, tries = brute_force(big, 5)
-print("Answer:", answer)
-print("Tries:", tries)
+    # for n in [10, 14, 18, 22]:
+    #     hard = make_puzzle(n, round(4.2 * n))
+    #     start = time.time()
+    #     answer, tries = brute_force(hard, n)
+    #     seconds = time.time() - start
+    #     print(n, "switches:", tries, "tries,", round(seconds, 2), "seconds")
 
-# for n in [10, 14, 18, 22]:
-#     hard = make_puzzle(n, round(4.2 * n))
-#     start = time.time()
-#     answer, tries = brute_force(hard, n)
-#     seconds = time.time() - start
-#     print(n, "switches:", tries, "tries,", round(seconds, 2), "seconds")
-
-print(broken_rules(puzzle, good)) 
-print(broken_rules(puzzle, bad))
-print(broken_rules(puzzle, sneaky))
+    print(broken_rules(puzzle, good)) 
+    print(broken_rules(puzzle, bad))
+    print(broken_rules(puzzle, sneaky))
