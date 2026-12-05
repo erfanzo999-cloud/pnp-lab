@@ -66,8 +66,9 @@ def smart_solver(puzzle, num_vars, max_flips):
 #         print("If I flip", s, "->", count_after_flip(test, vals, s), "broken")
 # print("Broken after peeking:", len(broken_rules(test, vals)))    
 
-hard = make_solvable_puzzle(50, 210)
-a1, f1 = flip_solver(hard, 50, 100000)
-a2, f2 = smart_solver(hard, 50, 100000)
-print("Random flips:", f1, "solved:", a1 != None)
-print("Smart flips: ", f2, "solved:", a2 != None)
+if __name__ == "__main__":
+    hard = make_solvable_puzzle(50, 210)
+    a1, f1 = flip_solver(hard, 50, 100000)
+    a2, f2 = smart_solver(hard, 50, 100000)
+    print("Random flips:", f1, "solved:", a1 != None)
+    print("Smart flips: ", f2, "solved:", a2 != None)
