@@ -1,10 +1,11 @@
 import time
-from puzzles import make_solvable_puzzle
+from puzzles import load_test_set 
 from flip_solver import flip_solver, smart_solver
 from brute_force import brute_force
 import matplotlib.pyplot as plt
 
-sizes = [10, 15, 20, 30, 40, 50, 75, 100]
+tests = load_test_set()
+sizes = [20, 50, 100]
 runs = 20
 
 random_results = []
@@ -19,9 +20,7 @@ for n in sizes:
     smart_secs = 0
     brute_tries = 0
 
-    for run in range(runs):
-        puzzle = make_solvable_puzzle(n, round(4.2 * n))
-
+    for puzzle in tests[n]:
         start = time.time()
         answer, flips = flip_solver(puzzle, n, 100000)
         random_secs += time.time() - start

@@ -1,5 +1,5 @@
 import random 
-
+import json 
 
 def is_solved(puzzle, values):
     for rule in puzzle:
@@ -51,3 +51,17 @@ def make_solvable_puzzle(num_vars, num_rules):
         if is_solved([rule], secret):
             puzzle.append(rule)
     return puzzle 
+
+
+def load_test_set():
+    with open("test_set.json") as f:
+        data = json.load(f)
+    test_set = {}
+    for size in data:
+        test_set[int(size)] = data[size]
+    return test_set
+
+if __name__ == "__main__":
+    tests = load_test_set()
+    for n in tests:
+        print(n, "switches:", len(tests[n]), "puzzles")
