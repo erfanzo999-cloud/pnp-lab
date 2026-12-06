@@ -61,7 +61,26 @@ def load_test_set():
         test_set[int(size)] = data[size]
     return test_set
 
+def read_cnf(path):
+    puzzle = []
+    with open(path) as f:
+        for line in f:
+            line = line.strip()
+            if line == "" or line.startswith("c") or line.startswith("p"):
+                continue
+            if line.startswith("%"):
+                break
+            rule = []
+            for text in line.split()[:-1]:
+                n = int(text)
+                rule.append((abs(n), n > 0))
+            puzzle.append(rule)
+    return puzzle
+
 if __name__ == "__main__":
     tests = load_test_set()
     for n in tests:
         print(n, "switches:", len(tests[n]), "puzzles")
+    p = read_cnf("satlib/uf50-01.cnf")
+    print(len(p), "rules")
+    print(p[-1])
