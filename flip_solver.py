@@ -8,6 +8,23 @@ def count_after_flip(puzzle, values, switch):
     values[switch] = not values[switch] # flip it back
     return count
 
+def breaks_and_fixes(puzzle, values, switch):
+    before = broken_rules(puzzle, values)
+    values[switch] = not values[switch]   # try the flip
+    after = broken_rules(puzzle, values)  
+    values[switch] = not values[switch]   # undo it
+
+    fixes = 0
+    for rule in before:
+        if rule not in after:    # broken before, fine after
+            fixes += 1
+
+    breaks = 0
+    for rule in after:
+        if rule not in before:
+            breaks += 1
+    return [breaks, fixes]
+
 def flip_solver(puzzle, num_vars, max_flips):
     values = {}
     for i in range(1, num_vars + 1):
@@ -67,8 +84,12 @@ def smart_solver(puzzle, num_vars, max_flips):
 # print("Broken after peeking:", len(broken_rules(test, vals)))    
 
 if __name__ == "__main__":
-    hard = make_solvable_puzzle(50, 210)
-    a1, f1 = flip_solver(hard, 50, 100000)
-    a2, f2 = smart_solver(hard, 50, 100000)
-    print("Random flips:", f1, "solved:", a1 != None)
-    print("Smart flips: ", f2, "solved:", a2 != None)
+   test = make_solvable_puzzle(20, 84)
+   vals = {}
+   for i in range(1, 21):
+       vals[i] = True
+   now = len(broken_rules(test, vals))
+   for s in range(1, 6):
+       breaks, fixes = breaks_and_fixes(test, vals, s)
+       print("switch", s, "breaks", breaks, "fixes", fixes,
+             "check:", now - fixes + breaks, "=", count_after_flip(test, vals, s))
