@@ -52,6 +52,18 @@ def make_solvable_puzzle(num_vars, num_rules):
             puzzle.append(rule)
     return puzzle 
 
+def make_puzzle_with_secret(num_vars, num_rules):
+    secret = {}
+    for i in range(1, num_vars + 1):
+        secret[i] = random.choice([True, False])
+
+    puzzle = []
+    while len(puzzle) < num_rules:
+        rule = make_rule(num_vars)
+        if is_solved([rule], secret):
+            puzzle.append(rule)
+    return puzzle, secret
+
 
 def load_test_set():
     with open("test_set.json") as f:
@@ -84,3 +96,5 @@ if __name__ == "__main__":
     p = read_cnf("satlib/uf50-01.cnf")
     print(len(p), "rules")
     print(p[-1])
+    puzzle, secret = make_puzzle_with_secret(20, 84)
+    print("Secret solves it:", is_solved(puzzle, secret))
