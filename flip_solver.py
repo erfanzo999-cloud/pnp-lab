@@ -66,7 +66,32 @@ def smart_solver(puzzle, num_vars, max_flips):
     
     return None, max_flips
 
+def walksat_solver(puzzle, num_vars, max_flips, noise=0.5):
+    values = {}
+    for i in range(1, num_vars + 1):
+        values[i] = random.choice([True, False])
 
+    for flip in range(max_flips):
+        broken = broken_rules(puzzle, values)
+        if len(broken) == 0:
+            return values, flip
+        rule = random.choice(broken)
+
+        breaks = {}
+        for candidate, wanted in rule:
+            breaks[candidate] = breaks_and_fixes(puzzle, values, candidate)[0]
+
+        free = [c for c in breaks if breaks[c] == 0]
+        if free:
+            switch = random.choice(free)
+        elif random.random() < noise:
+            switch, wanted = random.choice(rule)
+        else:
+            switch = min(breaks, key=breaks.get)
+
+        values[switch] = not values[switch]
+
+    return None, max_flips
 
 # hard = make_puzzle(50, 210)
 # answer, flips = flip_solver(hard, 50, 100000)
@@ -93,3 +118,4 @@ if __name__ == "__main__":
        breaks, fixes = breaks_and_fixes(test, vals, s)
        print("switch", s, "breaks", breaks, "fixes", fixes,
              "check:", now - fixes + breaks, "=", count_after_flip(test, vals, s))
+       
