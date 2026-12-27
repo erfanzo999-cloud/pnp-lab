@@ -1,28 +1,44 @@
 # P vs NP Lab
 
-Learning to build AI from scratch by teaching it to solve 3-SAT puzzles, one of the hardest kinds of problems in computer science.
+I'm learning to build AI from scratch by teaching it to solve 3-SAT puzzles, one of the hardest kinds of problems in computer science.
 
-## Why
-
-I have always had an interest in how people can use metaphors in a learning context, for example if you learn a skill in basketball that skill can be transferable like footwork or something very fundamental but slightly changes by the sport. Since a young age i have been obsessed with the "impossible" like aliens or just anything that a human genuinely could not believe or comprehend so naturally i gravitated towards AI and with the whole AI boom everyone is also using it, so i wanted to look at it from a whole different perspective, what if i built an ai model in the most traditional "frontier" way possible just to learn the basics then apply my learnings into building an ai model thats completely different than every other model in world, which would potentially be a whole new technology.
+I started with the smallest AI there is, one neuron, trained it on 12,522 examples and raced it against WalkSAT, a famous solver from 1994. The neuron lost.
 
 ## Results so far
 
-SATLIB uf50-218 (100 natural puzzles, 50 switches, 218 rules each), average of 3 runs:
+A 3-SAT puzzle is a set of on/off switches and a list of rules. You win when every rule is happy at the same time. A solver flips one switch at a time, so fewer flips is better.
+
+100 puzzles from SATLIB uf50-218, 50 switches and 218 rules each, average of 3 runs:
 
 | Solver | Average flips |
 |---|---|
 | WalkSAT (1994) | 1,024 |
 | One neuron, trained on 12,522 examples | 1,580 |
 
-The neuron lost.
+From one earlier run on the same puzzles:
 
-From one earlier run: my own simpler solver averaged 1,616 flips and solved all 100. Random flips averaged 27,177 and solved 89.
+| Solver | Average flips | Solved |
+|---|---|---|
+| My own simpler solver | 1,616 | 100 / 100 |
+| Random flips | 27,177 | 89 / 100 |
 
-Correction: this table used to call my simpler solver "WalkSAT". It wasn't.
+## The mistake I caught
 
-Planted puzzles of the same size were 5 to 26 times easier, which is why
-results are reported on SATLIB.
+In my first race the neuron came out a little ahead of the solver I called "WalkSAT", 5 runs out of 5. Then I found out that solver wasn't really WalkSAT, it was my own simpler version. I wrote the real one, ran the race again, and the neuron lost.
+
+Even that first win was mostly luck. In a later rerun the neuron only beat my simpler solver in 3 runs out of 5, so those two are about tied.
+
+My own puzzles were also too easy. I made them by picking the answer first, and they took 5 to 26 times fewer flips than the SATLIB ones. That's why the results above are on SATLIB.
+
+This chart is from those easier puzzles. "Smart flips" is my own solver.
+
+![Steps to solve at 20, 50 and 100 switches for brute force, random flips and smart flips](race.png)
+
+## Why I'm doing this
+
+I have always been interested in how people learn through metaphors. If you learn a skill in basketball, like footwork, it carries over to other sports and only changes slightly.
+
+Since a young age I have been obsessed with the "impossible", like aliens, or anything a human genuinely could not believe or comprehend, so naturally I gravitated towards AI. With the whole AI boom everyone is using it, so I wanted to look at it from a different perspective. What if I built an AI model the traditional way, just to learn the basics, then used what I learned to build one that's completely different from every other model?
 
 ## Run it
 

@@ -27,5 +27,5 @@ for run in range(5):
             neuron_solved += 1
 
     print("run", run + 1,
-          "| WalkSAT:", round(smart_flips / len(puzzles)), "flips, solved", smart_solved,
+          "| my solver:", round(smart_flips / len(puzzles)), "flips, solved", smart_solved,
           "| neuron:", round(neuron_flips / len(puzzles)), "flips, solved", neuron_solved)
